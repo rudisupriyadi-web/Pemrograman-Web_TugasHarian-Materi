@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas JavaScript Dasar — Interaktif</title>
+    <style>
+      :root {
+        --bg: #f4f4f9;
+        --card: #ffffff;
+        --accent: #5b8def;
+        --accent-dark: #3367d6;
+        --muted: #6b7280;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial,
+          sans-serif;
+        margin: 0;
+        padding: 32px;
+        background: linear-gradient(180deg, var(--bg), #eef2ff);
+        color: #111827;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1fr 360px;
+      }
+      header {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.5rem;
+      }
+      p.lead {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+      }
+
+      .btn {
+        background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+        color: white;
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 6px 12px rgba(59, 130, 246, 0.18);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Biodata section */
+      #biodata {
+        overflow: hidden;
+        transition: max-height 0.28s ease, opacity 0.28s ease;
+        max-height: 0;
+        opacity: 0;
+      }
+      #biodata.open {
+        max-height: 300px;
+        opacity: 1;
+      }
+
+      /* Calculator */
+      .form-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .form-row input {
+        flex: 1;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid #e6e9ef;
+      }
+      .result {
+        margin-top: 10px;
+        font-weight: 700;
+      }
+
+      /* Hobi list */
+      #hobbyList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      #hobbyList li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        margin-top: 8px;
+        background: #fbfdff;
+        border: 1px solid #eef2ff;
+        animation: fadeIn 0.25s ease;
+      }
+      .hobby-text {
+        flex: 1;
+      }
+      .hobby-actions button {
+        background: transparent;
+        border: none;
+        color: #ef4444;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* responsive */
+      @media (max-width: 900px) {
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>Tugas JavaScript Dasar</h1>
+          <p class="lead">
+            Versi interaktif — coba biodata, kalkulator luas, dan kelola hobi.
+          </p>
+        </div>
+        <div>
+          <button class="btn" id="toggleBiodataBtn">Tampilkan Biodata</button>
+        </div>
+      </header>
+
+      <!-- Main column -->
+      <main class="card">
+        <section>
+          <h2 style="margin-top: 0">Kalkulator Luas Persegi Panjang</h2>
+          <p class="muted">
+            Masukkan panjang dan lebar untuk menghitung luas. Input non-positif
+            akan ditolak.
+          </p>
+          <div class="form-row" style="margin-top: 12px">
+            <input
+              type="number"
+              id="panjang"
+              placeholder="Panjang (mis. 8)"
+              min="0"
+              step="any"
+            />
+            <input
+              type="number"
+              id="lebar"
+              placeholder="Lebar (mis. 5)"
+              min="0"
+              step="any"
+            />
+            <button class="btn" id="hitungBtn">Hitung</button>
+          </div>
+          <div id="luasResult" class="result" aria-live="polite"></div>
+        </section>
+
+        <hr
+          style="margin: 18px 0; border: none; border-top: 1px solid #eef2ff"
+        />
+
+        <section>
+          <h2 style="margin-top: 0">Hobi</h2>
+          <p class="muted">
+            Tambahkan hobi baru atau hapus yang sudah ada. Hobi disimpan di
+            browser (localStorage).
+          </p>
+          <div class="form-row" style="margin-top: 12px">
+            <input
+              type="text"
+              id="newHobby"
+              placeholder="Tambah hobi (mis. Membaca)"
+            />
+            <button class="btn" id="addHobbyBtn">Tambah</button>
+          </div>
+
+          <ul id="hobbyList" style="margin-top: 12px"></ul>
+        </section>
+      </main>
+
+      <!-- Side column -->
+      <aside class="card">
+        <h3 style="margin-top: 0">Biodata</h3>
+        <div id="biodata" aria-hidden="true">
+          <p><strong>Nama:</strong> Rudi Supriyadi</p>
+          <p><strong>NIM:</strong> 23040036</p>
+          <p><strong>Program Studi:</strong> Teknik Informatika</p>
+        </div>
+        <div style="margin-top: 10px" class="muted">
+          Tekan tombol di kanan atas untuk buka/tutup biodata.
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      // ====== Biodata toggle ======
+      const biodataEl = document.getElementById("biodata");
+      const toggleBtn = document.getElementById("toggleBiodataBtn");
+      let biodataOpen = false;
+      toggleBtn.addEventListener("click", () => {
+        biodataOpen = !biodataOpen;
+        if (biodataOpen) {
+          biodataEl.classList.add("open");
+          biodataEl.setAttribute("aria-hidden", "false");
+          toggleBtn.textContent = "Sembunyikan Biodata";
+        } else {
+          biodataEl.classList.remove("open");
+          biodataEl.setAttribute("aria-hidden", "true");
+          toggleBtn.textContent = "Tampilkan Biodata";
+        }
+      });
+
+      // ====== Kalkulator luas ======
+      function hitungLuasPersegiPanjang(panjang, lebar) {
+        // simple validation
+        if (isNaN(panjang) || isNaN(lebar)) return null;
+        return panjang * lebar;
+      }
+
+      document.getElementById("hitungBtn").addEventListener("click", () => {
+        const p = parseFloat(document.getElementById("panjang").value);
+        const l = parseFloat(document.getElementById("lebar").value);
+        const out = document.getElementById("luasResult");
+        if (!isFinite(p) || !isFinite(l) || p <= 0 || l <= 0) {
+          out.textContent =
+            "Masukkan panjang dan lebar yang valid (lebih dari 0).";
+          out.style.color = "#b91c1c";
+          return;
+        }
+        const luas = hitungLuasPersegiPanjang(p, l);
+        out.textContent = `Luas persegi panjang: ${luas}`;
+        out.style.color = "#111827";
+        console.log("Luas persegi panjang adalah:", luas);
+      });
+
+      // ====== Hobi interaktif dengan persistence ======
+      const STORAGE_KEY = "tugas_javascript_hobi_v1";
+      let hobi = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (!Array.isArray(hobi)) {
+        hobi = ["Jalan Jalan", "Coding", "Berkembang"];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hobi));
+      }
+
+      const hobbyListEl = document.getElementById("hobbyList");
+
+      function renderHobbies() {
+        hobbyListEl.innerHTML = "";
+        hobi.forEach((item, idx) => {
+          const li = document.createElement("li");
+          const span = document.createElement("div");
+          span.className = "hobby-text";
+          span.textContent = item;
+
+          const actions = document.createElement("div");
+          actions.className = "hobby-actions";
+          const del = document.createElement("button");
+          del.textContent = "Hapus";
+          del.title = `Hapus ${item}`;
+          del.addEventListener("click", () => {
+            hobi.splice(idx, 1);
+            saveAndRender();
+          });
+
+          actions.appendChild(del);
+          li.appendChild(span);
+          li.appendChild(actions);
+          hobbyListEl.appendChild(li);
+        });
+      }
+
+      function saveAndRender() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(hobi));
+        renderHobbies();
+      }
+
+      document.getElementById("addHobbyBtn").addEventListener("click", () => {
+        const val = document.getElementById("newHobby").value.trim();
+        if (!val) return;
+        hobi.push(val);
+        document.getElementById("newHobby").value = "";
+        saveAndRender();
+      });
+
+      // allow pressing Enter in the input to add hobby
+      document.getElementById("newHobby").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("addHobbyBtn").click();
+      });
+
+      // initial render
+      renderHobbies();
+
+      // small accessibility: focus toggle button on load
+      toggleBtn.focus();
+    </script>
+  </body>
+</html>

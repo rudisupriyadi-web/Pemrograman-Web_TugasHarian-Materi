@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JavaScript Dasar</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 36px;
+        background: #fbfbfd;
+        color: #111;
+      }
+      h1 {
+        margin: 0 0 12px;
+        color: #2f00ff;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        color: #2f00ff;
+      }
+
+      button {
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: none;
+        background: #111;
+        color: #fff;
+        cursor: pointer;
+      }
+      #output {
+        margin-top: 12px;
+      }
+      ul {
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="judul">Belajar JavaScript</h1>
+
+    <!-- Tombol untuk menampilkan biodata -->
+    <button onclick="tampilkanData()">Tampilkan Biodata</button>
+    <div id="output"></div>
+
+    <hr />
+
+    <!-- Kalkulator luas persegi panjang -->
+    <h1 id="judul2">luas persegi panjang</h1>
+    <p id="output2"></p>
+
+    <button onclick="tampilkanData2()">Tampilkan Data</button>
+
+    <script>
+      //varibel
+      let panjang = 10;
+      let lebar = 5;
+
+      //fungsi
+      function tampilkanData2() {
+        let luas = panjang * lebar;
+        document.getElementById("output2").innerHTML =
+          "Panjang: " + panjang + "<br>Lebar: " + lebar + "<br>Luas: " + luas;
+        console.log(luas);
+      }
+    </script>
+
+    <hr />
+
+    <!-- Daftar hobi -->
+    <h2>Daftar Hobi</h2>
+    <ul id="hobiList"></ul>
+
+    <script>
+      // ===== Variabel biodata =====
+      const nama = "Rudi Supriyadi";
+      const nim = "23040036";
+      const prodi = "Teknik Informatika";
+
+      // Tampilkan biodata ke elemen ketika tombol diklik
+      function tampilkanData() {
+        const out = document.getElementById("output");
+        out.innerHTML =
+          "<p><strong>Nama:</strong> " +
+          nama +
+          "</p>" +
+          "<p><strong>NIM:</strong> " +
+          nim +
+          "</p>" +
+          "<p><strong>Program Studi:</strong> " +
+          prodi +
+          "</p>";
+      }
+
+      // ===== Fungsi menghitung luas persegi panjang =====
+      function hitungLuasPersegiPanjang(panjang, lebar) {
+        const luas = panjang * lebar;
+        console.log("Luas persegi panjang:", luas);
+        return luas;
+      }
+
+      // Tampilkan hasil perhitungan di halaman
+      function tampilkanLuas() {
+        const panjang = parseFloat(document.getElementById("panjang").value);
+        const lebar = parseFloat(document.getElementById("lebar").value);
+        const luasOutput = document.getElementById("luasOutput");
+
+        if (isNaN(panjang) || isNaN(lebar) || panjang <= 0 || lebar <= 0) {
+          luasOutput.innerHTML =
+            '<p style="color:red">Masukkan nilai panjang dan lebar yang valid (lebih dari 0)</p>';
+          return;
+        }
+
+        const hasil = hitungLuasPersegiPanjang(panjang, lebar);
+        luasOutput.innerHTML =
+          '<p style="color:green"><strong>Luas:</strong> ' + hasil + "</p>";
+      }
+
+      // ===== Array daftar hobi dan tampilkan di halaman =====
+      const hobi = ["Jalan Jalan", "Coding", "Berkembang"];
+      const hobiList = document.getElementById("hobiList");
+      hobi.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        hobiList.appendChild(li);
+      });
+    </script>
+  </body>
+</html>

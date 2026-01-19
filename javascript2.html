@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JavaScript Lanjutan</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 32px;
+        background: #fbfbfd;
+        color: #111;
+      }
+      h1 {
+        margin: 0 0 16px;
+      }
+      h2 {
+        margin: 20px 0 10px;
+        font-size: 1.1rem;
+      }
+      input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 120px;
+      }
+      button {
+        padding: 8px 12px;
+        margin-left: 8px;
+        border-radius: 4px;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      #output {
+        margin-top: 16px;
+        padding: 12px;
+        background: #f0f9ff;
+        border-left: 4px solid #2563eb;
+        border-radius: 4px;
+        min-height: 20px;
+      }
+      #hobiOutput {
+        margin-top: 12px;
+      }
+      #hobiOutput ul {
+        margin: 8px 0;
+        padding-left: 20px;
+      }
+      hr {
+        margin: 20px 0;
+        border: none;
+        border-top: 1px solid #ddd;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>1. Penilaian</h1>
+
+    <h2>Cek Nilai</h2>
+    <label
+      >Masukkan Nilai:
+      <input type="number" id="nilaiInput" placeholder="85" min="0" max="100"
+    /></label>
+    <button onclick="cekNilai()">Cek Nilai</button>
+    <div id="output"></div>
+
+    <hr />
+
+    <h2>Daftar Hobi</h2>
+    <button onclick="tampilHobi()">Tampil Hobi</button>
+    <div id="hobiOutput"></div>
+
+    <script>
+      // Struktur Kontrol - Cek Nilai & Kategori
+      function cekNilai() {
+        const nilaiInput = document.getElementById("nilaiInput").value.trim();
+        const output = document.getElementById("output");
+
+        if (!nilaiInput || isNaN(nilaiInput)) {
+          output.innerHTML =
+            '<p style="color:red">Masukkan nilai yang valid (0-100)</p>';
+          return;
+        }
+
+        const nilai = parseFloat(nilaiInput);
+        if (nilai < 0 || nilai > 100) {
+          output.innerHTML =
+            '<p style="color:red">Nilai harus antara 0-100</p>';
+          return;
+        }
+
+        let kategori, deskripsi, warna;
+        if (nilai >= 80) {
+          kategori = "A";
+          deskripsi = "Sangat Baik";
+          warna = "#15803d";
+        } else if (nilai >= 75) {
+          kategori = "B";
+          deskripsi = "Baik";
+          warna = "#ea580c";
+        } else {
+          kategori = "C";
+          deskripsi = "Jelek Banget";
+          warna = "#dc2626";
+        }
+
+        output.innerHTML =
+          "<p><strong>Nilai:</strong> " +
+          nilai +
+          "</p>" +
+          '<p style="font-weight:bold;font-size:1.1rem;color:' +
+          warna +
+          '">Kategori: ' +
+          kategori +
+          " (" +
+          deskripsi +
+          ")</p>";
+      }
+
+      // Array - Tampil Hobi
+      let hobi = ["Membaca", "Menulis", "Olahraga"];
+      function tampilHobi() {
+        let teks = "<ul>";
+        hobi.forEach(function (item) {
+          teks += "<li>" + item + "</li>";
+        });
+        teks += "</ul>";
+        document.getElementById("hobiOutput").innerHTML = teks;
+      }
+
+      // Fungsi Arrow
+      const sapa = (nama) => "Halo, " + nama + "!";
+      console.log(sapa("Andi"));
+
+      // Allow Enter key to trigger cek nilai
+      document
+        .getElementById("nilaiInput")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") cekNilai();
+        });
+    </script>
+  </body>
+</html>

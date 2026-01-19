@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri</title>
+    <link rel="stylesheet" href="galery.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Galeri</h1>
+    </header>
+
+    <main class="gallery-container">
+      <div class="gallery-item special">
+        <img src="img/gambar1.png" alt="Foto 1" />
+      </div>
+      <div class="gallery-item"><img src="img/gambar2.png" alt="Foto 2" /></div>
+      <div class="gallery-item"><img src="img/gambar3.jpg" alt="Foto 3" /></div>
+      <div class="gallery-item"><img src="img/gambar4.png" alt="Foto 4" /></div>
+      <div class="gallery-item"><img src="img/gambar5.jpg" alt="Foto 5" /></div>
+      <div class="gallery-item"><img src="img/gambar6.jpg" alt="Foto 6" /></div>
+    </main>
+
+    <!-- Popup tampilan besar -->
+    <div class="popup" id="popup">
+      <span class="close">&times;</span>
+      <span class="nav prev">&#10094;</span>
+      <img id="popup-img" src="" alt="Preview" />
+      <span class="nav next">&#10095;</span>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Galeri saya Hak Cipta</p>
+    </footer>
+
+    <script>
+      const galleryItems = document.querySelectorAll(".gallery-item img");
+      const popup = document.getElementById("popup");
+      const popupImg = document.getElementById("popup-img");
+      const closeBtn = document.querySelector(".close");
+      const nextBtn = document.querySelector(".next");
+      const prevBtn = document.querySelector(".prev");
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+        if (index < 0) index = galleryItems.length - 1;
+        if (index >= galleryItems.length) index = 0;
+        popupImg.src = galleryItems[index].src;
+        currentIndex = index;
+      }
+
+      galleryItems.forEach((img, index) => {
+        img.addEventListener("click", () => {
+          popup.style.display = "flex";
+          showImage(index);
+        });
+      });
+
+      closeBtn.addEventListener("click", () => {
+        popup.style.display = "none";
+      });
+
+      nextBtn.addEventListener("click", () => {
+        showImage(currentIndex + 1);
+      });
+
+      prevBtn.addEventListener("click", () => {
+        showImage(currentIndex - 1);
+      });
+
+      popup.addEventListener("click", (e) => {
+        if (e.target === popup) popup.style.display = "none";
+      });
+
+      // Navigasi dengan keyboard (opsional)
+      document.addEventListener("keydown", (e) => {
+        if (popup.style.display === "flex") {
+          if (e.key === "ArrowRight") showImage(currentIndex + 1);
+          if (e.key === "ArrowLeft") showImage(currentIndex - 1);
+          if (e.key === "Escape") popup.style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
